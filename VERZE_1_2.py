@@ -7,6 +7,7 @@ import importlib.util
 
 defaultXSize = 300
 defaultYSize = 420
+lastMinigameReturnValue = None
 
 #obrazovka
 pygame.init()
@@ -239,10 +240,11 @@ def uklidit():
 #Přepnutí na minihry
 Minihry = False
 def stop():
+    global lastMinigameReturnValue
     minigame_menu_module_spec = importlib.util.spec_from_file_location("minigame_menu", os.path.join(CESTA_K_KODU, "minigame_menu.py"))
     minigame_menu_module = importlib.util.module_from_spec(minigame_menu_module_spec)
     minigame_menu_module_spec.loader.exec_module(minigame_menu_module)
-    minigame_menu_module.main(CESTA_K_KODU)
+    lastMinigameReturnValue = minigame_menu_module.main(CESTA_K_KODU)
     obrazovka = pygame.display.set_mode((defaultXSize, defaultYSize))
 
 

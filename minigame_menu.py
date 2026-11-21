@@ -17,7 +17,7 @@ class Minigames_Obj:
         minigame_module_spec = importlib.util.spec_from_file_location(f"minigame_{self.options[i]}", os.path.join(self.rootdir, "minigames", self.options[i], "main.py"))
         minigame_module = importlib.util.module_from_spec(minigame_module_spec)
         minigame_module_spec.loader.exec_module(minigame_module)
-        minigame_module.main()
+        return minigame_module.main()
 
 def click(x,y):
     global InMenu, first_click, Minigames
@@ -28,9 +28,9 @@ def click(x,y):
     y>>=5
     if y == len(Minigames.options) - 1:
         InMenu = False
-        return
-    Minigames.run_minigame(y)
+        return None
     InMenu = False
+    return Minigames.run_minigame(y)
 
 def main(path):
     global Minigames
@@ -49,4 +49,7 @@ def main(path):
             if event.type == pygame.QUIT:
                 exit(0)
             if event.type == pygame.MOUSEBUTTONUP:
-                click(*pygame.mouse.get_pos())
+                return_value = click(*pygame.mouse.get_pos())
+                if return_value is not None:
+                    return return_value
+
