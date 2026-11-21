@@ -1,5 +1,6 @@
 import pygame
 import random
+
 pygame.init()
 running = True
 
@@ -8,8 +9,6 @@ pole = [[0,0,0],    # 1 2 3
         [0,0,0],    # 4 5 6
         [0,0,0]]    # 7 8 9
 zacatky = [40, 180, 320]
-uhlopricka_zleva = [pole[0][0], pole[1][1], pole[2][2]]
-uhlopricka_zprava = [pole[0][2], pole[1][1], pole[2][0]]
 
 #nacteni onrazku
 o_ikonka = pygame.transform.scale(pygame.image.load("./piskvorky/visual/o.png"), (140, 140))
@@ -32,11 +31,25 @@ pygame.display.flip()
 volna_mista = True
 hrac_na_rade = True
 need_pos = True
+vyhra = 0
+
+#vyhra?
+def vyhra():
+    for i in range(3):
+        if pole[i][0] == pole[i][1] == pole[i][2]:
+            return pole[i][0]
+        elif pole[0][i] == pole[1][i] == pole[2][i]:
+            return pole[0][i]
+    if pole[0][0] == pole[1][1] == pole[2][2]:
+        return pole[0][0]
+    elif pole[2][0] == pole[1][1] == pole[0][2]:
+        return pole[2][0]
+
 #hra
 def hra():      #!!!!add checking for draw (or victory)
     global hrac_na_rade, need_pos
     #if my turn, get inupt, check if its valid, make it, check for victory or draw
-    if any(0 in radek for radek in pole):
+    if any(0 in radek for radek in pole) and vyhra() != 1 and vyhra() != 2:       #checking for free spaces
         if hrac_na_rade == True:    #pokud hraje hrac
             if need_pos == False:   #na neco kliknul
                 if pole[radek][sloupec] != 0:       #posral to, potrebuju novy input
@@ -46,6 +59,8 @@ def hra():      #!!!!add checking for draw (or victory)
                     obraz.blit(o_ikonka, (zacatky[sloupec], zacatky[radek]))        #show it on screen
                     pygame.display.flip()
                     hrac_na_rade = False
+        elif vyhra() == 1 or vyhra() == 2:
+            pass
         else:
             bot()
 
