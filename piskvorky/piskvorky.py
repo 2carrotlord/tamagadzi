@@ -64,6 +64,7 @@ def hra():      #!!!!add checking for draw (or victory)
         else:
             bot()
 
+'''     #randombot
 def bot():
     global bot_radek, bot_sloupec, hrac_na_rade, need_pos
     #pass    #if 2 in row, place third (to win or block), else choose random
@@ -77,7 +78,51 @@ def bot():
     pygame.display.flip()
     hrac_na_rade = True
     need_pos = True
+#'''
 
+#radky: 00,01,02; 10,11,12; 20,21,22
+#sloupce: 00,10,20; 01,11,21; 02,12,22
+#diagonaly: 00,11,22; 02,11,20
+def prilezitost(kdo):
+    for i in range(3):
+        sloupec = [radek[i] for radek in pole] 
+        if pole[i].count(kdo) == 2 and sum(pole[i]) == 2*kdo:       #dva vradku, treti je nula
+            return [i, pole[i].index(0)]        #returns coordinates on which to play    radek sloupec
+        elif sloupec.count(kdo) == 2 and sum(sloupec) == 2*kdo:
+            return [sloupec.index(0), i]        #radek sloupec
+    diagonala = [pole[0][0], pole[1][1], pole[2][2]]
+    if diagonala.count(kdo) == 2 and sum(diagonala) == 2*kdo:
+        return [diagonala.index(0), diagonala.index(0)]
+    diagonala = [pole[0][2], pole[1][1], pole[2][0]]
+    if diagonala.count(kdo) == 2 and sum(diagonala) == 2*kdo:
+        return [diagonala.index(0), 2-diagonala.index(0)]
+    return 3
+
+#'''
+def bot():
+    global bot_radek, bot_sloupec, hrac_na_rade, need_pos
+    if prilezitost(2) != 3:
+        kam_hrat = prilezitost(2)
+        bot_radek = kam_hrat[0]
+        bot_sloupec = kam_hrat[1]
+    elif prilezitost(1) != 3:
+        kam_hrat = prilezitost(1)
+        bot_radek = kam_hrat[0]
+        bot_sloupec = kam_hrat[1]
+    else:
+        bot_radek = random.randint(0, 2)
+        bot_sloupec = random.randint(0,2)
+        while pole[bot_radek][bot_sloupec] != 0:
+            bot_radek = random.randint(0, 2)
+            bot_sloupec = random.randint(0,2)
+
+    pole[bot_radek][bot_sloupec] = 2
+    obraz.blit(x_ikonka, (zacatky[bot_sloupec], zacatky[bot_radek]))        #show it on screen
+    pygame.display.flip()
+    hrac_na_rade = True
+    need_pos = True
+#'''
+    
 #gameloop
 while running:  
     for event in pygame.event.get():  
