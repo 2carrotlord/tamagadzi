@@ -4,13 +4,61 @@ import random
 pygame.init()
 obrazovka = pygame.display.set_mode((1000,200))
 
+cas = pygame.time.Clock()
+pygame.time.set_timer(pygame.USEREVENT, 1000)
 
-kaktus = obrazovka.blit()
+y_dino = 150
+y_vyska_dino = 40
+velocity = 5
+
+skore = 0
+skore_text = "0"
+font = pygame.font.SysFont("Consolas", 20)
+
+jumpCount = 10
+x_kaktus = 1000
+
+
+
+isJump = False
 run = True
 while run:
+    pygame.time.delay(30)
     obrazovka.fill ((255,255,255))
+    char = pygame.draw.rect(obrazovka, (0,0,0), (200,y_dino,20, y_vyska_dino))
+
+    kaktus = pygame.draw.rect(obrazovka, (0,0,0), (x_kaktus,150,20,40))
+    x_kaktus -= 10
+
+    if x_kaktus <= 0:
+        x_kaktus = 1000
+
+    skore += 0.03
+    skore_text = str(int(skore//1))
+    obrazovka.blit(font.render(skore_text, True,(0,0,0)), (950,20))
     for action in pygame.event.get():
-        pygame.display.flip()
         if action.type == pygame.QUIT:
             run = False
+            
+    if not (isJump):
+        keys = pygame.key.get_pressed()
+        if keys[pygame.K_SPACE]:
+            isJump = True
+        if keys[pygame.K_s]:
+            y_vyska_dino = 20
+            y_dino = 170
+        else:
+            y_vyska_dino = 40
+            y_dino = 150
+
+    else:
+        if jumpCount >= -10:
+            y_dino -= (jumpCount * abs(jumpCount)) * 0.3
+            jumpCount -= 1
+        else:
+            jumpCount = 10
+            isJump = False
+        
+    cas.tick(60)
+    pygame.display.flip()
 pygame.quit()
