@@ -1,4 +1,4 @@
-import random, pygame, os
+import random, pygame, os, importlib
 import numpy as np
 
 
@@ -12,7 +12,13 @@ class PexesoGame():
     strings = {"cz": {"P0": "Hráč 1", "P1": "Hráč 2"}, "en": {"P0": "Player 1", "P1": "Player 2"}}
     fieldX = sizeX*spriteX
     fieldY = sizeY*spriteY
-    def __init__(self, screen):
+    def __init__(self, screen, bBot):
+        self.bBot = bBot
+        if bBot:
+            bot_spec = importlib.util.spec_from_file_location("bot", os.path.join(os.path.dirname(os.path.abspath(__file__)), "bot.py"))
+            botModule = importlib.util.module_from_spec(bot_spec)
+            bot_spec.loader.exec_module(botModule)
+            self.bot = botModule.PexesoBot(self.sizeX, self.sizeY)
         self.activePlayer = 0
         self.running = True
         self.scores = [0,0]
@@ -32,20 +38,32 @@ class PexesoGame():
     def click(self, x, y):
         if y > self.fieldY:
             return
+        if self.bBot & self.activePlayer: return
         x>>=6
         y>>=6
         if (x,y) in self.turned: return
+        if self.bBot: self.bot.newCard(self.field[x,y], x, y)
         if self.turned[0] == ():
             self.turned[0] = (x,y)
         else:
             if self.turned[0] != (x,y):
-                self.activePlayer = not self.activePlayer
                 self.eval_pair(x,y)
+    def bot_play(self):
+        self.draw()
+        mx, my = self.bot.playOne()
+        self.turned[0] = (mx,my)
+        self.bot.newCard(self.field[mx,my], mx, my)
+        self.draw()
+        mx,my = self.bot.playTwo(*self.turned[0])
+        self.bot.newCard(self.field[mx,my], mx, my)
+        self.eval_pair(mx,my)
     def eval_pair(self,x,y):
         if self.field[self.turned[0]] == self.field[x,y]:
-            self.activePlayer = not self.activePlayer
             self.field[self.turned[0]] = -1
             self.field[x,y] = -1
+            if self.bBot:
+                self.bot.collect(*self.turned[0])
+                self.bot.collect(x,y)
             self.pairsLeft -= 1
             self.scores[self.activePlayer] += 1
             if self.pairsLeft == 0:
@@ -61,8 +79,9 @@ class PexesoGame():
                     self.draw_ui_p0("W")
                     pygame.display.flip()
                 self.event = pygame.event.wait()
-                pygame.time.wait(3000)
+                pygame.time.wait(2000)
                 self.running = False
+                return
             self.turned.append(self.turned[0])
             self.turned.append((x,y))
             self.turned[0] = ()
@@ -71,7 +90,9 @@ class PexesoGame():
             self.draw()
             self.turned.pop(-1)
             self.turned[0] = ()
+            self.activePlayer = not self.activePlayer
             pygame.time.wait(1000)
+        if self.bBot and self.activePlayer: self.bot_play()
     def draw(self):
         self.screen.fill("white")
         for x,y in np.ndindex((self.sizeX,self.sizeY)):
@@ -94,7 +115,7 @@ class PexesoGame():
 def main():
     pygame.init()
     screen = pygame.display.set_mode((PexesoGame.fieldX, PexesoGame.fieldY+128))
-    pexeso = PexesoGame(screen)
+    pexeso = PexesoGame(screen, True)
     while pexeso.running:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
