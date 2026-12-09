@@ -1,4 +1,4 @@
-import pygame, importlib.util, os
+import pygame, importlib.util, os, io
 
 InMenu = True
 first_click = True
@@ -11,8 +11,18 @@ class Minigames_Obj:
     font = pygame.font.SysFont("Consolas", height)
     def __init__(self, rootdir):
         self.rootdir = rootdir
-        self.options = os.listdir(os.path.join(self.rootdir, "minigames"))
-        self.options.append("Zpět")
+        self.options = list()
+        self.optionsName = list()
+        for x in os.listdir(os.path.join(self.rootdir, "minigames")):
+            self.options.append(x)
+            path = os.path.join(self.rootdir, "minigames", x, ".gamename")
+            if os.path.exists(path):
+                nameFile = io.open(path)
+                name = nameFile.read()
+                nameFile.close()
+                self.optionsName.append(name)
+            else: self.optionsName.append(x.capitalize())
+        self.optionsName.append("Zpět")
     def run_minigame(self, i):
         minigame_module_spec = importlib.util.spec_from_file_location(f"minigame_{self.options[i]}", os.path.join(self.rootdir, "minigames", self.options[i], "main.py"))
         minigame_module = importlib.util.module_from_spec(minigame_module_spec)
@@ -26,7 +36,7 @@ def click(x,y):
         first_click = False
         return
     y>>=5
-    if y == len(Minigames.options) - 1:
+    if y == len(Minigames.optionsName) - 1:
         InMenu = False
         return None
     InMenu = False
@@ -36,11 +46,11 @@ def main(path):
     global Minigames
     Minigames = Minigames_Obj(path)
     global InMenu
-    screen = pygame.display.set_mode((256, Minigames.totalHeight*len(Minigames.options)))
+    screen = pygame.display.set_mode((256, Minigames.totalHeight*len(Minigames.optionsName)))
     screen.fill((255,255,255))
     pygame.display.set_caption("Minihry")
-    for i in range(0,len(Minigames.options)):
-        a=Minigames.font.render(Minigames.options[i].capitalize(), True, (0,0,0))
+    for i in range(0,len(Minigames.optionsName)):
+        a=Minigames.font.render(Minigames.optionsName[i], True, (0,0,0))
         x,y=a.get_size()
         screen.blit(a, (128-(x>>1), Minigames.totalHeight*i))
     pygame.display.flip()
