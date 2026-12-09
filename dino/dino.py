@@ -1,14 +1,17 @@
 import pygame 
 import random 
+import os
 
 pygame.init()
 obrazovka = pygame.display.set_mode((1000,200))
+CESTA_K_KODU = os.path.dirname(os.path.abspath(__file__))
+slozka_dino = os.path.join(CESTA_K_KODU, "dino_obrazky")
 
-dino_obrazek = pygame.transform.scale(pygame.image.load("hunger1.png").convert_alpha(), (40,60))
-dino_obrazek_skrceni = pygame.transform.scale(pygame.image.load("water1.png").convert_alpha(), (40,20))
-kaktus_obrazek_1 = pygame.transform.scale(pygame.image.load("hunger1.png").convert_alpha(), (40,40))
-kaktus_obrazek_2 = pygame.transform.scale(pygame.image.load("water1.png").convert_alpha(), (120,40))
-ptak_obrazek = pygame.transform.scale(pygame.image.load("hunger1.png").convert_alpha(), (40,80))
+dino_obrazek = pygame.transform.scale(pygame.image.load(os.path.join(slozka_dino, "kocka_bezi.png")).convert_alpha(), (40,40))
+dino_obrazek_skrceni = pygame.transform.scale(pygame.image.load(os.path.join(slozka_dino,"kocka_bezi_dole.png")).convert_alpha(), (40,40))
+kaktus_obrazek_1 = pygame.transform.scale(pygame.image.load(os.path.join(slozka_dino,"cervena_bavlnka.png")).convert_alpha(), (40,40))
+kaktus_obrazek_2 = pygame.transform.scale(pygame.image.load(os.path.join(slozka_dino,"velka_krabice.png")).convert_alpha(), (80,40))
+ptak_obrazek = pygame.transform.scale(pygame.image.load(os.path.join(slozka_dino,"letajici_nuz.png")).convert_alpha(), (40,40))
 
 cas = pygame.time.Clock()
 pygame.time.set_timer(pygame.USEREVENT, 1000)
@@ -68,7 +71,7 @@ while run:
             onscreen = True
         elif keys[pygame.K_s] or keys[pygame.K_DOWN]:
             onscreen = False
-            char = obrazovka.blit(dino_obrazek_skrceni, (200, y_dino + 40, 20, y_vyska_dino - 20))  
+            char = obrazovka.blit(dino_obrazek_skrceni, (200, y_dino + 40, 20, y_vyska_dino - 0))  
         else:
             onscreen = True
             y_vyska_dino = 40
