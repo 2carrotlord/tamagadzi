@@ -1,9 +1,9 @@
-import pygame
-import os
+import pygame, os, enum
 
 class mazlicek(pygame.sprite.Sprite):
     def __init__(self, spritesheet_path):
         super().__init__()
+
         cely_obrazek = pygame.image.load(spritesheet_path).convert_alpha()
         
         sirka_obrazku = cely_obrazek.get_width()
@@ -40,11 +40,20 @@ class GuessGame:
         self.running = True
         self.screen = screen
         self.rootdir = rootdir
+        self.font = pygame.font.SysFont("Consolas", 30)
         self.pet = mazlicek(os.path.join(self.rootdir, "obrazky_mazliček", "kocka.png"))
+        self.pet.update()
+        self.petY = self.sizeY - self.pet.image.get_height()
+        self.path = os.path.dirname(__file__)
+        self.speech_bubble = pygame.image.load(os.path.join(self.path, "resource", "speech_bubble.png"))
+    def get_text(self):
+        return "Hádej"
     def draw(self):
         self.screen.fill((255,255,255))
         self.pet.update()
-        self.screen.blit(self.pet.image, (0,self.sizeY - self.pet.image.get_height()))
+        self.screen.blit(self.pet.image, (0,self.petY))
+        self.screen.blit(self.speech_bubble, (70, 20))
+        self.screen.blit(self.font.render(self.get_text(), False, (0,0,0)), (102, 50))
         pygame.display.flip()
 
 def main(rootdir):
