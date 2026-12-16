@@ -4,7 +4,6 @@ import os
 class mazlicek(pygame.sprite.Sprite):
     def __init__(self, spritesheet_path):
         super().__init__()
-    
         cely_obrazek = pygame.image.load(spritesheet_path).convert_alpha()
         
         sirka_obrazku = cely_obrazek.get_width()
@@ -45,7 +44,7 @@ class GuessGame:
     def draw(self):
         self.screen.fill((255,255,255))
         self.pet.update()
-        self.screen.blit(self.pet.image, (0,0))
+        self.screen.blit(self.pet.image, (0,self.sizeY - self.pet.image.get_height()))
         pygame.display.flip()
 
 def main(rootdir):
