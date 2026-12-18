@@ -4,6 +4,8 @@ import os
 import sys
 import random
 import importlib.util
+from platformdirs import user_data_dir
+import io
 
 defaultXSize = 300
 defaultYSize = 420
@@ -104,6 +106,40 @@ def pridat_odpad(pocet = 3):
         y = random.randint(130,250)
         bobek = bobek_obrazek.get_rect(topleft = (x,y))
         odpadky.append((bobek_obrazek, bobek))
+
+def save_state():
+    global counter_zabava, counter_hlad, counter_spina, counter_voda
+    path = os.path.join(user_data_dir("Tamogatchi", ensure_exists=True), "save")
+    save_file = io.open(path, "wb")
+    # Save file structure
+    # 0x0 file version
+    # Version 1:
+        # 0x1 hunger
+        # 0x2 water
+        # 0x3 dirt
+        # 0x4 happiness
+    save_file.write(bytes([0x1, counter_hlad, counter_hlad, counter_spina, counter_zabava]))
+    save_file.close()
+def load_state():
+    global counter_zabava, counter_spina, counter_voda, counter_hlad
+    path = os.path.join(user_data_dir("Tamogatchi", ensure_exists=True), "save")
+    if not os.path.exists(path): return
+    save_file = io.open(path, "rb")
+    buffer = save_file.read()
+    save_file.close()
+    try:
+        match buffer[0]:
+            case 0x1:
+                counter_hlad = int(buffer[0x1])
+                counter_voda = int(buffer[0x2])
+                counter_spina = int(buffer[0x3])
+                counter_zabava = int(buffer[0x4])
+            case _:
+                # raise NotImplemented("Unexpected save file version")
+                return # Silent fail
+    except IndexError:
+        # raise Exception("Save file corrupted")
+        return
 
 #Interakce s mazlíčkem 
 interakce_list = []
@@ -241,6 +277,7 @@ def uklidit():
 Minihry = False
 def stop():
     global lastMinigameReturnValue, counter_zabava
+    save_state()
     minigame_menu_module_spec = importlib.util.spec_from_file_location("minigame_menu", os.path.join(CESTA_K_KODU, "minigame_menu.py"))
     minigame_menu_module = importlib.util.module_from_spec(minigame_menu_module_spec)
     minigame_menu_module_spec.loader.exec_module(minigame_menu_module)
@@ -282,6 +319,7 @@ minihry_tlacitko = Button(160, 285, 120, 30, "MINIHRY", stop, cooldown = 1000)
 
 
 run = True
+load_state()
 while run:
     obrazovka.fill ((255,255,255))
     for action in pygame.event.get():
@@ -417,5 +455,6 @@ if death != "":
     pygame.time.wait(3000)
     pygame.mixer.music.pause()
 
+save_state()
 pygame.quit()
 sys.exit() 
