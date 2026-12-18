@@ -19,10 +19,10 @@
 &nbsp;      *Loads saved counters*\
 &nbsp;      Only called at the beginning of the main game loop
 ## File structure
-|Offset|Value|Minimal version
-|---|---|---|
-|0x0|File version|1|
-|0x1|Food counter|1|
-|0x2|Water counter|1|
-|0x3|Dirt counter|1|
-|0x4|Happiness counter|1|
+|Offset|Value|Type|Minimal version
+|---|---|---|---|
+|0x0|File version|byte|1|
+|0x1|Food counter|byte|1|
+|0x2|Water counter|byte|1|
+|0x3|Dirt counter|byte|1|
+|0x4|Happiness counter|byte|1|
