@@ -80,6 +80,7 @@ class GuessGame:
                 case _:
                     if key in ("0", "1", "2", "3", "4", "5", "6", "7", "8", "9") and len(self.input_buffer) < 3:
                         self.input_buffer += key
+        
     def input_box(self):
         self.screen.fill((0,0,0), (43, 98, 168, 62))
         self.screen.fill((255,255,255), (44, 99, 166, 60))
@@ -107,5 +108,6 @@ def main(rootdir):
             if event.type == pygame.KEYUP:
                 # Backspace event.key = 8, enter 13
                 guess.input_handler(event.unicode, event.key)
-        guess.draw()
         clock.tick(60)
+        guess.draw()
+    return True
