@@ -9,6 +9,9 @@
 ```
 ```main.py``` - *Required*. MUST contain function ```main()```, which is called upon opening the minigame. If the ```main()``` function returns ```True```, Happiness counter will be increased.\
 ```.gamename``` - *Optional*. Contains the display name for minigame menu. If not provided, capitalized directory name will be used.
+## Functions
+```play_minigame() -> None```\
+&nbsp;      *Opens minigame menu*
 # Save system overview
 ---
 ## Functions
@@ -18,6 +21,7 @@
 ```load_state() -> None```\
 &nbsp;      *Loads saved counters*\
 &nbsp;      Only called at the beginning of the main game loop
+
 ## File structure
 |Offset|Value|Type|Minimal version
 |---|---|---|---|

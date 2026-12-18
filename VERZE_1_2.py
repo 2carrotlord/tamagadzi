@@ -274,7 +274,10 @@ def uklidit():
             
 #Přepnutí na minihry
 Minihry = False
-def stop():
+def play_minigame() -> None:
+    """
+    Opens minigame menu
+    """
     global lastMinigameReturnValue, counter_zabava
     save_state()
     minigame_menu_module_spec = importlib.util.spec_from_file_location("minigame_menu", os.path.join(CESTA_K_KODU, "minigame_menu.py"))
@@ -314,7 +317,7 @@ voda_tlacitko = Button(160, 80, 80, 30, "Voda", voda, cooldown = 1000)
 uklidit_tlacitko = Button(30, 285, 120, 30, "Uklidit", uklidit, cooldown = 1000)
 
 #Tlačítko pro přepnutí na minihry
-minihry_tlacitko = Button(160, 285, 120, 30, "MINIHRY", stop, cooldown = 1000)
+minihry_tlacitko = Button(160, 285, 120, 30, "MINIHRY", play_minigame, cooldown = 1000)
 
 
 run = True
