@@ -123,3 +123,4 @@ def main(rootdir):
             if event.type == pygame.MOUSEBUTTONUP:
                 pexeso.click(*pygame.mouse.get_pos())
         pexeso.draw()
+    return True
