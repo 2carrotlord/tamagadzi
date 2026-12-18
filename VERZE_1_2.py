@@ -107,20 +107,19 @@ def pridat_odpad(pocet = 3):
         bobek = bobek_obrazek.get_rect(topleft = (x,y))
         odpadky.append((bobek_obrazek, bobek))
 
-def save_state():
+def save_state() -> None:
+    """
+    Saves food, water, dirt and happiness counters to file
+    """
     global counter_zabava, counter_hlad, counter_spina, counter_voda
     path = os.path.join(user_data_dir("Tamogatchi", ensure_exists=True), "save")
     save_file = io.open(path, "wb")
-    # Save file structure
-    # 0x0 file version
-    # Version 1:
-        # 0x1 hunger
-        # 0x2 water
-        # 0x3 dirt
-        # 0x4 happiness
     save_file.write(bytes([0x1, counter_hlad, counter_hlad, counter_spina, counter_zabava]))
     save_file.close()
-def load_state():
+def load_state() -> None:
+    """
+    Loads saved counters
+    """
     global counter_zabava, counter_spina, counter_voda, counter_hlad
     path = os.path.join(user_data_dir("Tamogatchi", ensure_exists=True), "save")
     if not os.path.exists(path): return
