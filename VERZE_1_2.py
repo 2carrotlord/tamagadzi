@@ -127,15 +127,16 @@ def load_state() -> None:
     buffer = save_file.read()
     save_file.close()
     try:
-        match buffer[0]:
-            case 0x1:
-                counter_hlad = int(buffer[0x1])
-                counter_voda = int(buffer[0x2])
-                counter_spina = int(buffer[0x3])
-                counter_zabava = int(buffer[0x4])
-            case _:
-                # raise NotImplemented("Unexpected save file version")
-                return # Silent fail
+        if buffer[0] < 1: return
+        counter_hlad = int(buffer[0x1])
+        counter_voda = int(buffer[0x2])
+        counter_spina = int(buffer[0x3])
+        counter_zabava = int(buffer[0x4])
+        if buffer[0] < 2: return
+        
+        if buffer[0] < 3: return
+        # raise NotImplemented("Unexpected save file version")
+        return # Silent fail
     except IndexError:
         # raise Exception("Save file corrupted")
         return
@@ -278,14 +279,15 @@ def play_minigame() -> None:
     """
     Opens minigame menu
     """
-    global lastMinigameReturnValue, counter_zabava
+    global lastMinigameReturnValue, counter_zabava, obrazovka
     save_state()
     minigame_menu_module_spec = importlib.util.spec_from_file_location("minigame_menu", os.path.join(CESTA_K_KODU, "minigame_menu.py"))
     minigame_menu_module = importlib.util.module_from_spec(minigame_menu_module_spec)
     minigame_menu_module_spec.loader.exec_module(minigame_menu_module)
-    lastMinigameReturnValue = minigame_menu_module.main(CESTA_K_KODU)
+    lastMinigameReturnValue = minigame_menu_module.main(rootdir=CESTA_K_KODU)
     if lastMinigameReturnValue == True:
         if counter_zabava < 80: counter_zabava += 20
+        else: counter_zabava = 100
     obrazovka = pygame.display.set_mode((defaultXSize, defaultYSize))
 
 

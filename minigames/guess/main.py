@@ -95,9 +95,9 @@ class GuessGame:
         if self.awaiting_input: self.input_box()
         pygame.display.flip()
 
-def main(rootdir):
+def main(**kwargs):
     screen = pygame.display.set_mode((GuessGame.sizeX, GuessGame.sizeX))
-    guess = GuessGame(screen, rootdir)
+    guess = GuessGame(screen, kwargs["rootdir"])
     clock = pygame.time.Clock()
     guess.draw()
     threading.Thread(target=guess.timeout, args=[1.2]).start()

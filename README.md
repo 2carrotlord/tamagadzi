@@ -7,11 +7,19 @@
         ├── .gamename
         └── main.py
 ```
-```main.py``` - *Required*. MUST contain function ```main()```, which is called upon opening the minigame. If the ```main()``` function returns ```True```, Happiness counter will be increased.\
+```main.py``` - *Required*. MUST contain function ```main(**kwargs)```, which is called upon opening the minigame. If the ```main()``` function returns ```True```, Happiness counter will be increased.\
 ```.gamename``` - *Optional*. Contains the display name for minigame menu. If not provided, capitalized directory name will be used.
 ## Functions
 ```play_minigame() -> None```\
 &nbsp;      *Opens minigame menu*
+
+```main(**kwargs) -> bool```\
+&nbsp;      Entry point for minigames
+### Arguments for ```main()```
+|Name|Value|
+|---|---|
+|```rootdir```|Directory containing the main game script|
+
 # Save system overview
 ---
 ## Functions

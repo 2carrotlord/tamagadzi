@@ -112,7 +112,7 @@ class PexesoGame():
         self.screen.blit(self.font_small.render(self.strings[self.lang]["P1"], True, (0,0,0), (255,0,0) if self.activePlayer else None), (self.fieldX-4-sx, self.fieldY+4))
         self.screen.blit(self.font_large.render(f"{score}", True, (255,0,0), (255,255,255)), (self.fieldX-(4+(sy>>1))-lx, self.fieldY+4+sy))
 
-def main(rootdir):
+def main(**kwargs):
     pygame.init()
     screen = pygame.display.set_mode((PexesoGame.fieldX, PexesoGame.fieldY+128))
     pexeso = PexesoGame(screen, True)

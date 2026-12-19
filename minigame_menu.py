@@ -27,7 +27,7 @@ class Minigames_Obj:
         minigame_module_spec = importlib.util.spec_from_file_location(f"minigame_{self.options[i]}", os.path.join(self.rootdir, "minigames", self.options[i], "main.py"))
         minigame_module = importlib.util.module_from_spec(minigame_module_spec)
         minigame_module_spec.loader.exec_module(minigame_module)
-        return minigame_module.main(self.rootdir)
+        return minigame_module.main(rootdir=self.rootdir)
 
 def click(x,y):
     global InMenu, first_click, Minigames
@@ -42,9 +42,9 @@ def click(x,y):
     InMenu = False
     return Minigames.run_minigame(y)
 
-def main(root):
+def main(**kwargs):
     global Minigames
-    Minigames = Minigames_Obj(root)
+    Minigames = Minigames_Obj(kwargs["rootdir"])
     global InMenu
     screen = pygame.display.set_mode((256, Minigames.totalHeight*len(Minigames.optionsName)))
     screen.fill((255,255,255))
