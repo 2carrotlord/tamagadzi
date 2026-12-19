@@ -11,10 +11,12 @@
 ```.gamename``` - *Optional*. Contains the display name for minigame menu. If not provided, capitalized directory name will be used.
 ## Functions
 ```play_minigame() -> None```\
-&nbsp;      *Opens minigame menu*
+&nbsp;      *Opens minigame menu*\
+&nbsp;      Handler for *MINIHRY* button in the main game
 
 ```main(**kwargs) -> bool```\
-&nbsp;      Entry point for minigames
+&nbsp;      Entry point for minigames\
+&nbsp;      In every *main.py* script
 ### Arguments for ```main()```
 |Name|Value|
 |---|---|
