@@ -37,10 +37,10 @@ Controls: TBA
 ```main(**kwargs) -> bool```\
 &nbsp;      Entry point for minigames\
 &nbsp;      In every *main.py* script
-### Arguments for ```main()```
+### Arguments provided to ```main()```
 |Name|Value|
 |---|---|
-|```rootdir```|Directory containing the main game script|
+|```rootdir```|Absolute path to directory containing the main game script|
 
 # Save system overview
 ---
