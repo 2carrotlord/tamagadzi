@@ -1,3 +1,23 @@
+# Pet
+TBA
+# Minigames
+---
+## Pexeso
+Goal: Win a game of pexeso
+
+Controls: Click a card you want to flip
+## Guess the Number
+Goal: Guess a number between 1 and 100 based on higher/lower clues
+
+Control: Enter your guess into the displayed text box and press enter to confirm
+## Dino
+Goal: TBA
+
+Controls: TBA
+## Tic-tac-toe
+Goal: TBA
+
+Controls: TBA
 # Minigame menu overview
 ---
 ## Directory structure
